@@ -1,0 +1,6 @@
+{
+  "name": "Gemini Reflections Journal",
+  "description": "User-authenticated personal reflections and journaling web application powered by Gemini AI and secure user-isolated Cloud Firestore storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

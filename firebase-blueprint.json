@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "collection": "users",
+      "fields": {
+        "uid": { "type": "string", "description": "Unique Firebase Auth user ID" },
+        "email": { "type": "string", "description": "User email from OAuth" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User avatar URL" },
+        "createdAt": { "type": "timestamp", "description": "Account initialization timestamp" },
+        "lastLoginAt": { "type": "timestamp", "description": "Latest sign-in timestamp" }
+      }
+    },
+    "JournalEntry": {
+      "collection": "users/{userId}/entries",
+      "fields": {
+        "id": { "type": "string", "description": "Unique entry ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "title": { "type": "string", "description": "Entry title or topic" },
+        "initialPrompt": { "type": "string", "description": "Starting thought or reflection prompt" },
+        "category": { "type": "string", "description": "Category e.g. Daily Reflection, Brainstorm, Goal Setting, Problem Solving" },
+        "summary": { "type": "string", "description": "Gemini-generated summary and key takeaways" },
+        "actionItems": { "type": "array", "description": "Extracted key action items / next steps" },
+        "tags": { "type": "array", "description": "Topic tags" },
+        "turnsCount": { "type": "number", "description": "Number of conversation turns in the entry" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" },
+        "updatedAt": { "type": "timestamp", "description": "Last updated timestamp" }
+      }
+    },
+    "InteractionMessage": {
+      "collection": "users/{userId}/entries/{entryId}/messages",
+      "fields": {
+        "id": { "type": "string", "description": "Unique message ID" },
+        "entryId": { "type": "string", "description": "Parent entry document ID" },
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "role": { "type": "string", "description": "user or model" },
+        "content": { "type": "string", "description": "Text content of the reflection or response" },
+        "mode": { "type": "string", "description": "reflect, brainstorm, summarize, critique, or general" },
+        "modelUsed": { "type": "string", "description": "Gemini model version that served the response" },
+        "timestamp": { "type": "timestamp", "description": "Message creation timestamp" }
+      }
+    }
+  }
+}
